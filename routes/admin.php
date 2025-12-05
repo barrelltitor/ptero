@@ -194,6 +194,25 @@ Route::group(['prefix' => 'mounts'], function () {
 
 /*
 |--------------------------------------------------------------------------
+| Game Plugin Routes
+|--------------------------------------------------------------------------
+|
+| Endpoint: /admin/gameplugins
+|
+*/
+Route::group(['prefix' => 'gameplugins'], function () {
+    Route::get('/', [Admin\GamePluginController::class, 'index'])->name('admin.gameplugins');
+    Route::get('/new', [Admin\GamePluginController::class, 'create'])->name('admin.gameplugins.new');
+    Route::get('/view/{plugin:id}', [Admin\GamePluginController::class, 'edit'])->name('admin.gameplugins.view');
+    Route::get('/view/{plugin:id}/servers', [Admin\GamePluginController::class, 'servers'])->name('admin.gameplugins.servers');
+
+    Route::post('/new', [Admin\GamePluginController::class, 'store']);
+    Route::patch('/view/{plugin:id}', [Admin\GamePluginController::class, 'update']);
+    Route::delete('/view/{plugin:id}', [Admin\GamePluginController::class, 'destroy'])->name('admin.gameplugins.delete');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Nest Controller Routes
 |--------------------------------------------------------------------------
 |

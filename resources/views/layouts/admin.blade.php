@@ -117,6 +117,11 @@
                                 <i class="fa fa-magic"></i> <span>Mounts</span>
                             </a>
                         </li>
+                        <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.gameplugins') ?: 'active' }}">
+                            <a href="{{ route('admin.gameplugins') }}">
+                                <i class="fa fa-plug"></i> <span>Gameplugins</span>
+                            </a>
+                        </li>
                         <li class="{{ ! starts_with(Route::currentRouteName(), 'admin.nests') ?: 'active' }}">
                             <a href="{{ route('admin.nests') }}">
                                 <i class="fa fa-th-large"></i> <span>Nests</span>

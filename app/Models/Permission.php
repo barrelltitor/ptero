@@ -43,6 +43,10 @@ class Permission extends Model
     public const ACTION_BACKUP_DOWNLOAD = 'backup.download';
     public const ACTION_BACKUP_RESTORE = 'backup.restore';
 
+    public const ACTION_GAMEPLUGIN_MANAGE = 'gameplugins.manage';
+    public const ACTION_GAMEPLUGIN_INSTALL = 'gameplugins.install';
+    public const ACTION_GAMEPLUGIN_UNINSTALL = 'gameplugins.uninstall';
+
     public const ACTION_ALLOCATION_READ = 'allocation.read';
     public const ACTION_ALLOCATION_CREATE = 'allocation.create';
     public const ACTION_ALLOCATION_UPDATE = 'allocation.update';
@@ -197,6 +201,15 @@ class Permission extends Model
             'keys' => [
                 'rename' => 'Allows a user to rename this server and change the description of it.',
                 'reinstall' => 'Allows a user to trigger a reinstall of this server.',
+            ],
+        ],
+
+        'gameplugins' => [
+            'description' => 'Permissions that control access to the server game plugin catalog and install actions.',
+            'keys' => [
+                'manage' => 'Allows a user to view the game plugin catalog for this server.',
+                'install' => 'Allows a user to install game plugins.',
+                'uninstall' => 'Allows a user to uninstall game plugins.',
             ],
         ],
 

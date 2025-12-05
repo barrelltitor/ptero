@@ -3,6 +3,7 @@
 namespace Pterodactyl\Models;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -283,6 +284,14 @@ class Egg extends Model
     public function variables(): HasMany
     {
         return $this->hasMany(EggVariable::class, 'egg_id');
+    }
+
+    /**
+     * Game plugins available for this egg.
+     */
+    public function gamePlugins(): BelongsToMany
+    {
+        return $this->belongsToMany(GamePlugin::class, 'game_plugin_egg', 'egg_id', 'game_plugin_id');
     }
 
     /**

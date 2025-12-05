@@ -67,6 +67,11 @@ Route::group([
     Route::post('/command', [Client\Servers\CommandController::class, 'index']);
     Route::post('/power', [Client\Servers\PowerController::class, 'index']);
 
+    // Gameplugin installer (listing/install/uninstall)
+    Route::get('/gameplugins', [Client\Servers\GamePluginInstallerController::class, 'index'])->name('api:client:server.gameplugins');
+    Route::post('/gameplugins/install', [Client\Servers\GamePluginInstallerController::class, 'install'])->name('api:client:server.gameplugins.install');
+    Route::post('/gameplugins/uninstall', [Client\Servers\GamePluginInstallerController::class, 'uninstall'])->name('api:client:server.gameplugins.uninstall');
+
     Route::group(['prefix' => '/databases'], function () {
         Route::get('/', [Client\Servers\DatabaseController::class, 'index']);
         Route::post('/', [Client\Servers\DatabaseController::class, 'store']);
